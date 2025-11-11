@@ -1,0 +1,138 @@
+﻿<Window x:Class="SASB_SI_ASSESSMENT_IOT.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="IoT Device Manager" 
+        Height="700" 
+        Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="200"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" 
+                   Text="IoT Device Management System" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Margin="0,0,0,15"/>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Device List -->
+            <GroupBox Grid.Column="0" Header="Devices">
+                <DataGrid ItemsSource="{Binding Devices}" 
+                          SelectedItem="{Binding SelectedDevice}"
+                          AutoGenerateColumns="False" 
+                          IsReadOnly="True"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70"/>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="120"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="80">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Status}" Value="Online">
+                                            <Setter Property="Foreground" Value="Green"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="Offline">
+                                            <Setter Property="Foreground" Value="Red"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Last Updated" 
+                                          Binding="{Binding LastUpdated, StringFormat='{}{0:HH:mm:ss}'}" 
+                                          Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <GridSplitter Grid.Column="1" Width="10" HorizontalAlignment="Stretch"/>
+
+            <!-- Device Form -->
+            <GroupBox Grid.Column="2" Header="Device Details">
+                <StackPanel Margin="5">
+                    <TextBlock Text="Device Name:" Margin="0,5,0,2"/>
+                    <TextBox Text="{Binding DeviceName, UpdateSourceTrigger=PropertyChanged}" 
+                             Padding="5" Height="30"/>
+
+                    <TextBlock Text="Device Type:" Margin="0,10,0,2"/>
+                    <TextBox Text="{Binding DeviceType, UpdateSourceTrigger=PropertyChanged}" 
+                             Padding="5" Height="30"/>
+
+                    <Button Content="Add Device" 
+                            Command="{Binding AddDeviceCommand}"
+                            Margin="0,15,0,5" 
+                            Padding="5" 
+                            Height="35"
+                            Background="#FF4CAF50" 
+                            Foreground="White" 
+                            FontWeight="Bold"/>
+
+                    <Button Content="Update Device" 
+                            Command="{Binding UpdateDeviceCommand}"
+                            Margin="0,5" 
+                            Padding="5" 
+                            Height="35"
+                            Background="#FF2196F3" 
+                            Foreground="White" 
+                            FontWeight="Bold"/>
+
+                    <Button Content="Delete Device" 
+                            Command="{Binding DeleteDeviceCommand}"
+                            Margin="0,5" 
+                            Padding="5" 
+                            Height="35"
+                            Background="#FFF44336" 
+                            Foreground="White" 
+                            FontWeight="Bold"/>
+
+                    <Button Content="Toggle Status" 
+                            Command="{Binding ToggleStatusCommand}"
+                            Margin="0,5" 
+                            Padding="5" 
+                            Height="35"
+                            Background="#FFFF9800" 
+                            Foreground="White" 
+                            FontWeight="Bold"/>
+
+                    <Button Content="Clear Form" 
+                            Command="{Binding ClearFormCommand}"
+                            Margin="0,15,0,5" 
+                            Padding="5" 
+                            Height="30"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+
+        <!-- Action Log -->
+        <GroupBox Grid.Row="2" Header="Action Log" Margin="0,10,0,0">
+            <ListBox ItemsSource="{Binding ActionLogs}"
+                     FontFamily="Consolas"
+                     Background="#FFF5F5F5">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding FormattedLog}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </GroupBox>
+    </Grid>
+</Window>
